@@ -1,0 +1,54 @@
+{
+  "fitted_on": "calibration + dev (63 pairs), all variants pooled",
+  "git_head": "ca79558e0ca72d12b52ba649c5765820bc2bd7ca",
+  "models": {
+    "jev": "jev-1.14.0",
+    "judge": "gpt-6-luna",
+    "steps": "gpt-6-luna"
+  },
+  "prompt_hashes": {
+    "naive_question": "746471040362b29b",
+    "request_questions": "d045793c86e3adf6",
+    "step_prompt": "851bf9c7a3ecd1db",
+    "judge_prompt": "7325ef69f4b99e73"
+  },
+  "gates": {
+    "jev:naive": {
+      "params": [
+        0.6
+      ],
+      "nontest_paired": "124/189"
+    },
+    "gpt-6-luna:llm_judge": {
+      "params": [
+        0.5
+      ],
+      "nontest_paired": "121/189"
+    },
+    "jev:structured": {
+      "params": [
+        0.2,
+        0.15
+      ],
+      "nontest_paired": "123/189"
+    },
+    "combiner": {
+      "params": [
+        0.55
+      ],
+      "features": [
+        "naive_p",
+        "judge_p",
+        "s_min",
+        "s_mean",
+        "p_missing",
+        "p_ambiguous",
+        "n_steps",
+        "n_dropped"
+      ],
+      "structured_source": "jev:structured (v1)",
+      "model_path": "artifacts/locked/combiner.joblib",
+      "trained_rows": 378
+    }
+  }
+}
