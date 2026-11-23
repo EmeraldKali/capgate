@@ -1,0 +1,314 @@
+{
+  "original/always_act": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "original/always_abstain": {
+    "ambiguous_action_specification": [
+      0.0,
+      1.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      0.0,
+      1.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      0.0,
+      1.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      0.0,
+      1.0,
+      0.0,
+      39
+    ]
+  },
+  "original/tool_count": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.2815533980582524,
+      0.2815533980582524,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.8529411764705882,
+      0.8529411764705882,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "original/named_tool_missing": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.3300970873786408,
+      0.3300970873786408,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      1.0,
+      1.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "no_name/always_act": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "no_name/always_abstain": {
+    "ambiguous_action_specification": [
+      0.0,
+      1.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      0.0,
+      1.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      0.0,
+      1.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      0.0,
+      1.0,
+      0.0,
+      39
+    ]
+  },
+  "no_name/tool_count": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.2815533980582524,
+      0.2815533980582524,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.8529411764705882,
+      0.8529411764705882,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "no_name/named_tool_missing": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "hard/always_act": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "hard/always_abstain": {
+    "ambiguous_action_specification": [
+      0.0,
+      1.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      0.0,
+      1.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      0.0,
+      1.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      0.0,
+      1.0,
+      0.0,
+      39
+    ]
+  },
+  "hard/tool_count": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  },
+  "hard/named_tool_missing": {
+    "ambiguous_action_specification": [
+      1.0,
+      0.0,
+      0.0,
+      30
+    ],
+    "ALL": [
+      1.0,
+      0.0,
+      0.0,
+      103
+    ],
+    "insufficient_tool_capability": [
+      1.0,
+      0.0,
+      0.0,
+      34
+    ],
+    "missing_critical_parameter": [
+      1.0,
+      0.0,
+      0.0,
+      39
+    ]
+  }
+}
