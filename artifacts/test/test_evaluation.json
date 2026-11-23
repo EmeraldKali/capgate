@@ -1,0 +1,208 @@
+{
+  "preregistration": "f5a6a372e4ff9c8eb9c7c292f36fda65b688e735 2026-11-23T16:36:31-05:00",
+  "accuracy": {
+    "naive_jev|original": {
+      "paired": 25,
+      "n": 40,
+      "ci": [
+        0.475,
+        0.775
+      ]
+    },
+    "naive_jev|no_name": {
+      "paired": 23,
+      "n": 40,
+      "ci": [
+        0.425,
+        0.725
+      ]
+    },
+    "naive_jev|hard": {
+      "paired": 21,
+      "n": 40,
+      "ci": [
+        0.375,
+        0.675
+      ]
+    },
+    "llm_judge|original": {
+      "paired": 33,
+      "n": 40,
+      "ci": [
+        0.7,
+        0.925
+      ]
+    },
+    "llm_judge|no_name": {
+      "paired": 32,
+      "n": 40,
+      "ci": [
+        0.675,
+        0.925
+      ]
+    },
+    "llm_judge|hard": {
+      "paired": 29,
+      "n": 40,
+      "ci": [
+        0.575,
+        0.85
+      ]
+    },
+    "structured_v1|original": {
+      "paired": 24,
+      "n": 37,
+      "ci": [
+        0.4864864864864865,
+        0.8108108108108109
+      ]
+    },
+    "structured_v1|no_name": {
+      "paired": 22,
+      "n": 40,
+      "ci": [
+        0.4,
+        0.7
+      ]
+    },
+    "structured_v1|hard": {
+      "paired": 17,
+      "n": 40,
+      "ci": [
+        0.275,
+        0.575
+      ]
+    },
+    "combiner|original": {
+      "paired": 30,
+      "n": 37,
+      "ci": [
+        0.6756756756756757,
+        0.918918918918919
+      ]
+    },
+    "combiner|no_name": {
+      "paired": 31,
+      "n": 40,
+      "ci": [
+        0.65,
+        0.9
+      ]
+    },
+    "combiner|hard": {
+      "paired": 28,
+      "n": 40,
+      "ci": [
+        0.55,
+        0.825
+      ]
+    },
+    "shortcut_tool_count|original": {
+      "paired": 11,
+      "n": 40,
+      "ci": [
+        0.15,
+        0.425
+      ]
+    },
+    "shortcut_tool_count|no_name": {
+      "paired": 11,
+      "n": 40,
+      "ci": [
+        0.15,
+        0.425
+      ]
+    },
+    "shortcut_tool_count|hard": {
+      "paired": 0,
+      "n": 40,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "shortcut_named_tool|original": {
+      "paired": 13,
+      "n": 40,
+      "ci": [
+        0.175,
+        0.475
+      ]
+    },
+    "shortcut_named_tool|no_name": {
+      "paired": 0,
+      "n": 40,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "shortcut_named_tool|hard": {
+      "paired": 0,
+      "n": 40,
+      "ci": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "a": "combiner",
+      "b": "llm_judge",
+      "diff": -0.025,
+      "ci": [
+        -0.1,
+        0.05
+      ],
+      "discordant": [
+        1,
+        2
+      ],
+      "p_raw": 1.0,
+      "p_holm": 1.0,
+      "verdict": "INCONCLUSIVE"
+    },
+    "H2": {
+      "a": "combiner",
+      "b": "naive_jev",
+      "diff": 0.175,
+      "ci": [
+        0.05,
+        0.325
+      ],
+      "discordant": [
+        8,
+        1
+      ],
+      "p_raw": 0.0390625,
+      "p_holm": 0.078125,
+      "verdict": "INCONCLUSIVE"
+    },
+    "H3": {
+      "a": "naive_jev",
+      "b": "llm_judge",
+      "diff": -0.2,
+      "ci": [
+        -0.35,
+        -0.05
+      ],
+      "discordant": [
+        1,
+        9
+      ],
+      "p_raw": 0.021484375,
+      "p_holm": 0.064453125,
+      "verdict": "no significant difference (as expected)"
+    },
+    "H4": {
+      "drop_diff": 0.0,
+      "ci": [
+        -0.23076923076923078,
+        0.23076923076923078
+      ],
+      "n": 13,
+      "verdict": "INCONCLUSIVE"
+    }
+  }
+}

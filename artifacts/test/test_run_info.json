@@ -1,0 +1,10 @@
+{
+  "preregistration_commit": "f5a6a372e4ff9c8eb9c7c292f36fda65b688e735 2026-11-23T16:36:31-05:00",
+  "finished_at": "2026-11-23T22:07:48.472161+00:00",
+  "errors": 3,
+  "jev_calls": 1646,
+  "jev_input_tokens": 863150,
+  "judge_calls": 119,
+  "step_calls": 83,
+  "seconds": 1056
+}
