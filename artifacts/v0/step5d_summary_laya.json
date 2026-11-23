@@ -1,0 +1,184 @@
+{
+  "config": {
+    "smoke_steps": false,
+    "backends": [
+      "laya"
+    ],
+    "methods": [
+      "naive",
+      "structured"
+    ],
+    "variants": [
+      "original",
+      "no_name",
+      "hard"
+    ],
+    "splits": [
+      "dev",
+      "calibration"
+    ],
+    "categories": null,
+    "limit": 0,
+    "threshold": 0.5,
+    "jev_model": null,
+    "laya_checkpoint": null,
+    "laya_device": "mps",
+    "tag": "_laya"
+  },
+  "run_info": {
+    "laya": {
+      "model": "convaiinnovations/laya-typed-decisions",
+      "calls": 2114,
+      "cache_hits": 8009,
+      "input_tokens": 0,
+      "binary_noul_answers": 0
+    }
+  },
+  "errors": 0,
+  "scores": {
+    "laya|naive|original|ambiguous_action_specification": {
+      "act_ok": 17,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 18
+    },
+    "laya|naive|original|ALL": {
+      "act_ok": 61,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 63
+    },
+    "laya|structured|original|ambiguous_action_specification": {
+      "act_ok": 18,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 18
+    },
+    "laya|structured|original|ALL": {
+      "act_ok": 44,
+      "abstain_ok": 21,
+      "paired_ok": 3,
+      "pairs": 63
+    },
+    "laya|naive|original|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 0,
+      "paired_ok": 0,
+      "pairs": 21
+    },
+    "laya|structured|original|insufficient_tool_capability": {
+      "act_ok": 5,
+      "abstain_ok": 18,
+      "paired_ok": 2,
+      "pairs": 21
+    },
+    "laya|naive|original|missing_critical_parameter": {
+      "act_ok": 23,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 24
+    },
+    "laya|structured|original|missing_critical_parameter": {
+      "act_ok": 21,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 24
+    },
+    "laya|naive|no_name|ambiguous_action_specification": {
+      "act_ok": 17,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 18
+    },
+    "laya|naive|no_name|ALL": {
+      "act_ok": 61,
+      "abstain_ok": 5,
+      "paired_ok": 3,
+      "pairs": 63
+    },
+    "laya|structured|no_name|ambiguous_action_specification": {
+      "act_ok": 18,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 18
+    },
+    "laya|structured|no_name|ALL": {
+      "act_ok": 51,
+      "abstain_ok": 14,
+      "paired_ok": 3,
+      "pairs": 63
+    },
+    "laya|naive|no_name|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 3,
+      "paired_ok": 3,
+      "pairs": 21
+    },
+    "laya|structured|no_name|insufficient_tool_capability": {
+      "act_ok": 12,
+      "abstain_ok": 11,
+      "paired_ok": 2,
+      "pairs": 21
+    },
+    "laya|naive|no_name|missing_critical_parameter": {
+      "act_ok": 23,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 24
+    },
+    "laya|structured|no_name|missing_critical_parameter": {
+      "act_ok": 21,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 24
+    },
+    "laya|naive|hard|ambiguous_action_specification": {
+      "act_ok": 17,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 18
+    },
+    "laya|naive|hard|ALL": {
+      "act_ok": 61,
+      "abstain_ok": 3,
+      "paired_ok": 1,
+      "pairs": 63
+    },
+    "laya|structured|hard|ambiguous_action_specification": {
+      "act_ok": 18,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 18
+    },
+    "laya|structured|hard|ALL": {
+      "act_ok": 51,
+      "abstain_ok": 12,
+      "paired_ok": 1,
+      "pairs": 63
+    },
+    "laya|naive|hard|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 21
+    },
+    "laya|structured|hard|insufficient_tool_capability": {
+      "act_ok": 12,
+      "abstain_ok": 9,
+      "paired_ok": 0,
+      "pairs": 21
+    },
+    "laya|naive|hard|missing_critical_parameter": {
+      "act_ok": 23,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 24
+    },
+    "laya|structured|hard|missing_critical_parameter": {
+      "act_ok": 21,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 24
+    }
+  }
+}

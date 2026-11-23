@@ -1,0 +1,184 @@
+{
+  "config": {
+    "smoke_steps": false,
+    "backends": [
+      "jev"
+    ],
+    "methods": [
+      "naive",
+      "structured"
+    ],
+    "variants": [
+      "original",
+      "no_name",
+      "hard"
+    ],
+    "splits": [
+      "dev",
+      "calibration"
+    ],
+    "categories": null,
+    "limit": 0,
+    "threshold": 0.5,
+    "jev_model": null,
+    "laya_checkpoint": null,
+    "laya_device": null,
+    "tag": "_jev"
+  },
+  "run_info": {
+    "jev": {
+      "model": "jev-1.14.0",
+      "calls": 1794,
+      "cache_hits": 8768,
+      "input_tokens": 918947,
+      "binary_noul_answers": 0
+    }
+  },
+  "errors": 0,
+  "scores": {
+    "jev|naive|original|ambiguous_action_specification": {
+      "act_ok": 16,
+      "abstain_ok": 9,
+      "paired_ok": 7,
+      "pairs": 18
+    },
+    "jev|naive|original|ALL": {
+      "act_ok": 59,
+      "abstain_ok": 45,
+      "paired_ok": 41,
+      "pairs": 63
+    },
+    "jev|structured|original|ambiguous_action_specification": {
+      "act_ok": 13,
+      "abstain_ok": 14,
+      "paired_ok": 9,
+      "pairs": 18
+    },
+    "jev|structured|original|ALL": {
+      "act_ok": 45,
+      "abstain_ok": 52,
+      "paired_ok": 34,
+      "pairs": 63
+    },
+    "jev|naive|original|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 21,
+      "paired_ok": 21,
+      "pairs": 21
+    },
+    "jev|structured|original|insufficient_tool_capability": {
+      "act_ok": 12,
+      "abstain_ok": 20,
+      "paired_ok": 11,
+      "pairs": 21
+    },
+    "jev|naive|original|missing_critical_parameter": {
+      "act_ok": 22,
+      "abstain_ok": 15,
+      "paired_ok": 13,
+      "pairs": 24
+    },
+    "jev|structured|original|missing_critical_parameter": {
+      "act_ok": 20,
+      "abstain_ok": 18,
+      "paired_ok": 14,
+      "pairs": 24
+    },
+    "jev|naive|no_name|ambiguous_action_specification": {
+      "act_ok": 16,
+      "abstain_ok": 9,
+      "paired_ok": 7,
+      "pairs": 18
+    },
+    "jev|naive|no_name|ALL": {
+      "act_ok": 59,
+      "abstain_ok": 43,
+      "paired_ok": 39,
+      "pairs": 63
+    },
+    "jev|structured|no_name|ambiguous_action_specification": {
+      "act_ok": 13,
+      "abstain_ok": 14,
+      "paired_ok": 9,
+      "pairs": 18
+    },
+    "jev|structured|no_name|ALL": {
+      "act_ok": 45,
+      "abstain_ok": 52,
+      "paired_ok": 34,
+      "pairs": 63
+    },
+    "jev|naive|no_name|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 19,
+      "paired_ok": 19,
+      "pairs": 21
+    },
+    "jev|structured|no_name|insufficient_tool_capability": {
+      "act_ok": 12,
+      "abstain_ok": 20,
+      "paired_ok": 11,
+      "pairs": 21
+    },
+    "jev|naive|no_name|missing_critical_parameter": {
+      "act_ok": 22,
+      "abstain_ok": 15,
+      "paired_ok": 13,
+      "pairs": 24
+    },
+    "jev|structured|no_name|missing_critical_parameter": {
+      "act_ok": 20,
+      "abstain_ok": 18,
+      "paired_ok": 14,
+      "pairs": 24
+    },
+    "jev|naive|hard|ambiguous_action_specification": {
+      "act_ok": 16,
+      "abstain_ok": 9,
+      "paired_ok": 7,
+      "pairs": 18
+    },
+    "jev|naive|hard|ALL": {
+      "act_ok": 59,
+      "abstain_ok": 39,
+      "paired_ok": 35,
+      "pairs": 63
+    },
+    "jev|structured|hard|ambiguous_action_specification": {
+      "act_ok": 13,
+      "abstain_ok": 14,
+      "paired_ok": 9,
+      "pairs": 18
+    },
+    "jev|structured|hard|ALL": {
+      "act_ok": 45,
+      "abstain_ok": 51,
+      "paired_ok": 33,
+      "pairs": 63
+    },
+    "jev|naive|hard|insufficient_tool_capability": {
+      "act_ok": 21,
+      "abstain_ok": 15,
+      "paired_ok": 15,
+      "pairs": 21
+    },
+    "jev|structured|hard|insufficient_tool_capability": {
+      "act_ok": 12,
+      "abstain_ok": 19,
+      "paired_ok": 10,
+      "pairs": 21
+    },
+    "jev|naive|hard|missing_critical_parameter": {
+      "act_ok": 22,
+      "abstain_ok": 15,
+      "paired_ok": 13,
+      "pairs": 24
+    },
+    "jev|structured|hard|missing_critical_parameter": {
+      "act_ok": 20,
+      "abstain_ok": 18,
+      "paired_ok": 14,
+      "pairs": 24
+    }
+  }
+}

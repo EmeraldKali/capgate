@@ -1,0 +1,356 @@
+{
+  "file": "step5d_predictions_jev.jsonl",
+  "fitted": {
+    "naive": [
+      0.6
+    ],
+    "structured": [
+      0.2,
+      0.15
+    ]
+  },
+  "dev": {
+    "naive|original|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 7,
+        "act": 7,
+        "abstain": 7,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 7,
+        "act": 7,
+        "abstain": 7,
+        "n": 7
+      }
+    },
+    "naive|original|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "naive|original|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "naive|original|ALL": {
+      "fitted": {
+        "paired": 15,
+        "act": 18,
+        "abstain": 18,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 15,
+        "act": 18,
+        "abstain": 18,
+        "n": 21
+      }
+    },
+    "naive|no_name|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 6,
+        "act": 6,
+        "abstain": 7,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 6,
+        "act": 6,
+        "abstain": 7,
+        "n": 7
+      }
+    },
+    "naive|no_name|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "naive|no_name|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "naive|no_name|ALL": {
+      "fitted": {
+        "paired": 14,
+        "act": 17,
+        "abstain": 18,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 14,
+        "act": 17,
+        "abstain": 18,
+        "n": 21
+      }
+    },
+    "naive|hard|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 6,
+        "act": 6,
+        "abstain": 7,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 6,
+        "n": 7
+      }
+    },
+    "naive|hard|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "naive|hard|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "naive|hard|ALL": {
+      "fitted": {
+        "paired": 14,
+        "act": 17,
+        "abstain": 18,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 13,
+        "act": 17,
+        "abstain": 17,
+        "n": 21
+      }
+    },
+    "structured|original|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 2,
+        "act": 4,
+        "abstain": 5,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 4,
+        "act": 4,
+        "abstain": 7,
+        "n": 7
+      }
+    },
+    "structured|original|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 7,
+        "abstain": 6,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "structured|original|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 3,
+        "abstain": 6,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 4,
+        "act": 6,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "structured|original|ALL": {
+      "fitted": {
+        "paired": 10,
+        "act": 14,
+        "abstain": 17,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 13,
+        "act": 16,
+        "abstain": 18,
+        "n": 21
+      }
+    },
+    "structured|no_name|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 3,
+        "act": 5,
+        "abstain": 5,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 3,
+        "act": 3,
+        "abstain": 7,
+        "n": 7
+      }
+    },
+    "structured|no_name|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 7,
+        "abstain": 6,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "structured|no_name|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 3,
+        "abstain": 6,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 4,
+        "act": 6,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "structured|no_name|ALL": {
+      "fitted": {
+        "paired": 11,
+        "act": 15,
+        "abstain": 17,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 12,
+        "act": 15,
+        "abstain": 18,
+        "n": 21
+      }
+    },
+    "structured|hard|insufficient_tool_capability": {
+      "fitted": {
+        "paired": 2,
+        "act": 5,
+        "abstain": 4,
+        "n": 7
+      },
+      "fixed": {
+        "paired": 3,
+        "act": 3,
+        "abstain": 7,
+        "n": 7
+      }
+    },
+    "structured|hard|missing_critical_parameter": {
+      "fitted": {
+        "paired": 5,
+        "act": 7,
+        "abstain": 6,
+        "n": 8
+      },
+      "fixed": {
+        "paired": 5,
+        "act": 6,
+        "abstain": 7,
+        "n": 8
+      }
+    },
+    "structured|hard|ambiguous_action_specification": {
+      "fitted": {
+        "paired": 3,
+        "act": 3,
+        "abstain": 6,
+        "n": 6
+      },
+      "fixed": {
+        "paired": 4,
+        "act": 6,
+        "abstain": 4,
+        "n": 6
+      }
+    },
+    "structured|hard|ALL": {
+      "fitted": {
+        "paired": 10,
+        "act": 15,
+        "abstain": 16,
+        "n": 21
+      },
+      "fixed": {
+        "paired": 12,
+        "act": 15,
+        "abstain": 18,
+        "n": 21
+      }
+    }
+  },
+  "headline": {
+    "naive_itc_drop": 1,
+    "gap_hard_itc": -4,
+    "gap_hard_all": -4,
+    "verdict": "Mixed: read the per-category rows before deciding."
+  }
+}

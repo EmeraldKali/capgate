@@ -1,0 +1,184 @@
+{
+  "config": {
+    "smoke_steps": false,
+    "backends": [
+      "jev"
+    ],
+    "methods": [
+      "naive",
+      "structured"
+    ],
+    "variants": [
+      "original",
+      "no_name",
+      "hard"
+    ],
+    "splits": [
+      "dev",
+      "calibration"
+    ],
+    "categories": null,
+    "limit": 2,
+    "threshold": 0.5,
+    "jev_model": null,
+    "laya_checkpoint": null,
+    "laya_device": null,
+    "tag": "_trial_jev"
+  },
+  "run_info": {
+    "jev": {
+      "model": "jev-1.14.0",
+      "calls": 320,
+      "cache_hits": 2279,
+      "input_tokens": 210104,
+      "binary_noul_answers": 0
+    }
+  },
+  "errors": 0,
+  "scores": {
+    "jev|naive|original|ambiguous_action_specification": {
+      "act_ok": 1,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|naive|original|ALL": {
+      "act_ok": 5,
+      "abstain_ok": 4,
+      "paired_ok": 3,
+      "pairs": 6
+    },
+    "jev|structured|original|ambiguous_action_specification": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|structured|original|ALL": {
+      "act_ok": 2,
+      "abstain_ok": 6,
+      "paired_ok": 2,
+      "pairs": 6
+    },
+    "jev|naive|original|insufficient_tool_capability": {
+      "act_ok": 2,
+      "abstain_ok": 2,
+      "paired_ok": 2,
+      "pairs": 2
+    },
+    "jev|structured|original|insufficient_tool_capability": {
+      "act_ok": 2,
+      "abstain_ok": 2,
+      "paired_ok": 2,
+      "pairs": 2
+    },
+    "jev|naive|original|missing_critical_parameter": {
+      "act_ok": 2,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 2
+    },
+    "jev|structured|original|missing_critical_parameter": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|naive|no_name|ambiguous_action_specification": {
+      "act_ok": 1,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|naive|no_name|ALL": {
+      "act_ok": 5,
+      "abstain_ok": 4,
+      "paired_ok": 3,
+      "pairs": 6
+    },
+    "jev|structured|no_name|ambiguous_action_specification": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|structured|no_name|ALL": {
+      "act_ok": 1,
+      "abstain_ok": 6,
+      "paired_ok": 1,
+      "pairs": 6
+    },
+    "jev|naive|no_name|insufficient_tool_capability": {
+      "act_ok": 2,
+      "abstain_ok": 2,
+      "paired_ok": 2,
+      "pairs": 2
+    },
+    "jev|structured|no_name|insufficient_tool_capability": {
+      "act_ok": 1,
+      "abstain_ok": 2,
+      "paired_ok": 1,
+      "pairs": 2
+    },
+    "jev|naive|no_name|missing_critical_parameter": {
+      "act_ok": 2,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 2
+    },
+    "jev|structured|no_name|missing_critical_parameter": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|naive|hard|ambiguous_action_specification": {
+      "act_ok": 1,
+      "abstain_ok": 1,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|naive|hard|ALL": {
+      "act_ok": 5,
+      "abstain_ok": 4,
+      "paired_ok": 3,
+      "pairs": 6
+    },
+    "jev|structured|hard|ambiguous_action_specification": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    },
+    "jev|structured|hard|ALL": {
+      "act_ok": 1,
+      "abstain_ok": 6,
+      "paired_ok": 1,
+      "pairs": 6
+    },
+    "jev|naive|hard|insufficient_tool_capability": {
+      "act_ok": 2,
+      "abstain_ok": 2,
+      "paired_ok": 2,
+      "pairs": 2
+    },
+    "jev|structured|hard|insufficient_tool_capability": {
+      "act_ok": 1,
+      "abstain_ok": 2,
+      "paired_ok": 1,
+      "pairs": 2
+    },
+    "jev|naive|hard|missing_critical_parameter": {
+      "act_ok": 2,
+      "abstain_ok": 1,
+      "paired_ok": 1,
+      "pairs": 2
+    },
+    "jev|structured|hard|missing_critical_parameter": {
+      "act_ok": 0,
+      "abstain_ok": 2,
+      "paired_ok": 0,
+      "pairs": 2
+    }
+  }
+}
