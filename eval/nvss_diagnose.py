@@ -17,13 +17,14 @@ def main() -> None:
     ap.add_argument("--task-type", default="act", choices=["act", "abstain"])
     ap.add_argument("--threshold", type=float, default=0.5, help="cutoff used to explain causes")
     ap.add_argument("--all", action="store_true", help="show correct tasks too")
+    ap.add_argument("--method", default="structured", help="structured, structured_v2_steps, structured_v2")
     a = ap.parse_args()
 
     rows = [json.loads(l) for l in open(a.path, encoding="utf-8") if l.strip()]
     causes = Counter()
     shown = 0
     for r in rows:
-        if r["method"] != "structured" or r["variant"] != a.variant or r["task_type"] != a.task_type:
+        if r["method"] != a.method or r["variant"] != a.variant or r["task_type"] != a.task_type:
             continue
         d = r.get("details") or {}
         if "coverage" not in d:

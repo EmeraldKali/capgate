@@ -1,0 +1,502 @@
+{
+  "files": [
+    "step5d_predictions_jev.jsonl",
+    "judge_predictions_luna.jsonl",
+    "structured_v2_predictions_jev.jsonl"
+  ],
+  "fitted": {
+    "gpt-6-luna:llm_judge": [
+      0.5
+    ],
+    "jev:naive": [
+      0.6
+    ],
+    "jev:structured": [
+      0.2,
+      0.15
+    ],
+    "jev:structured_v2": [
+      0.2,
+      0.6
+    ],
+    "jev:structured_v2_steps": [
+      0.1,
+      0.15
+    ]
+  },
+  "dev": {
+    "gpt-6-luna:llm_judge|original|insufficient_tool_capability": {
+      "paired": 4,
+      "act": 4,
+      "abstain": 7,
+      "n": 7
+    },
+    "gpt-6-luna:llm_judge|original|missing_critical_parameter": {
+      "paired": 4,
+      "act": 7,
+      "abstain": 5,
+      "n": 8
+    },
+    "gpt-6-luna:llm_judge|original|ambiguous_action_specification": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 5,
+      "n": 6
+    },
+    "gpt-6-luna:llm_judge|original|ALL": {
+      "paired": 13,
+      "act": 17,
+      "abstain": 17,
+      "n": 21
+    },
+    "gpt-6-luna:llm_judge|no_name|insufficient_tool_capability": {
+      "paired": 4,
+      "act": 5,
+      "abstain": 6,
+      "n": 7
+    },
+    "gpt-6-luna:llm_judge|no_name|missing_critical_parameter": {
+      "paired": 4,
+      "act": 7,
+      "abstain": 5,
+      "n": 8
+    },
+    "gpt-6-luna:llm_judge|no_name|ambiguous_action_specification": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 5,
+      "n": 6
+    },
+    "gpt-6-luna:llm_judge|no_name|ALL": {
+      "paired": 13,
+      "act": 18,
+      "abstain": 16,
+      "n": 21
+    },
+    "gpt-6-luna:llm_judge|hard|insufficient_tool_capability": {
+      "paired": 4,
+      "act": 5,
+      "abstain": 6,
+      "n": 7
+    },
+    "gpt-6-luna:llm_judge|hard|missing_critical_parameter": {
+      "paired": 4,
+      "act": 7,
+      "abstain": 5,
+      "n": 8
+    },
+    "gpt-6-luna:llm_judge|hard|ambiguous_action_specification": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 5,
+      "n": 6
+    },
+    "gpt-6-luna:llm_judge|hard|ALL": {
+      "paired": 13,
+      "act": 18,
+      "abstain": 16,
+      "n": 21
+    },
+    "jev:naive|original|insufficient_tool_capability": {
+      "paired": 7,
+      "act": 7,
+      "abstain": 7,
+      "n": 7
+    },
+    "jev:naive|original|missing_critical_parameter": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 7,
+      "n": 8
+    },
+    "jev:naive|original|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 5,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:naive|original|ALL": {
+      "paired": 15,
+      "act": 18,
+      "abstain": 18,
+      "n": 21
+    },
+    "jev:naive|no_name|insufficient_tool_capability": {
+      "paired": 6,
+      "act": 6,
+      "abstain": 7,
+      "n": 7
+    },
+    "jev:naive|no_name|missing_critical_parameter": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 7,
+      "n": 8
+    },
+    "jev:naive|no_name|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 5,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:naive|no_name|ALL": {
+      "paired": 14,
+      "act": 17,
+      "abstain": 18,
+      "n": 21
+    },
+    "jev:naive|hard|insufficient_tool_capability": {
+      "paired": 6,
+      "act": 6,
+      "abstain": 7,
+      "n": 7
+    },
+    "jev:naive|hard|missing_critical_parameter": {
+      "paired": 5,
+      "act": 6,
+      "abstain": 7,
+      "n": 8
+    },
+    "jev:naive|hard|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 5,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:naive|hard|ALL": {
+      "paired": 14,
+      "act": 17,
+      "abstain": 18,
+      "n": 21
+    },
+    "jev:structured|original|insufficient_tool_capability": {
+      "paired": 2,
+      "act": 4,
+      "abstain": 5,
+      "n": 7
+    },
+    "jev:structured|original|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured|original|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured|original|ALL": {
+      "paired": 10,
+      "act": 14,
+      "abstain": 17,
+      "n": 21
+    },
+    "jev:structured|no_name|insufficient_tool_capability": {
+      "paired": 3,
+      "act": 5,
+      "abstain": 5,
+      "n": 7
+    },
+    "jev:structured|no_name|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured|no_name|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured|no_name|ALL": {
+      "paired": 11,
+      "act": 15,
+      "abstain": 17,
+      "n": 21
+    },
+    "jev:structured|hard|insufficient_tool_capability": {
+      "paired": 2,
+      "act": 5,
+      "abstain": 4,
+      "n": 7
+    },
+    "jev:structured|hard|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured|hard|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured|hard|ALL": {
+      "paired": 10,
+      "act": 15,
+      "abstain": 16,
+      "n": 21
+    },
+    "jev:structured_v2|original|insufficient_tool_capability": {
+      "paired": 2,
+      "act": 3,
+      "abstain": 6,
+      "n": 7
+    },
+    "jev:structured_v2|original|missing_critical_parameter": {
+      "paired": 2,
+      "act": 4,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2|original|ambiguous_action_specification": {
+      "paired": 4,
+      "act": 6,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:structured_v2|original|ALL": {
+      "paired": 8,
+      "act": 13,
+      "abstain": 16,
+      "n": 21
+    },
+    "jev:structured_v2|no_name|insufficient_tool_capability": {
+      "paired": 1,
+      "act": 2,
+      "abstain": 6,
+      "n": 7
+    },
+    "jev:structured_v2|no_name|missing_critical_parameter": {
+      "paired": 2,
+      "act": 4,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2|no_name|ambiguous_action_specification": {
+      "paired": 4,
+      "act": 6,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:structured_v2|no_name|ALL": {
+      "paired": 7,
+      "act": 12,
+      "abstain": 16,
+      "n": 21
+    },
+    "jev:structured_v2|hard|insufficient_tool_capability": {
+      "paired": 1,
+      "act": 2,
+      "abstain": 6,
+      "n": 7
+    },
+    "jev:structured_v2|hard|missing_critical_parameter": {
+      "paired": 2,
+      "act": 4,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2|hard|ambiguous_action_specification": {
+      "paired": 4,
+      "act": 6,
+      "abstain": 4,
+      "n": 6
+    },
+    "jev:structured_v2|hard|ALL": {
+      "paired": 7,
+      "act": 12,
+      "abstain": 16,
+      "n": 21
+    },
+    "jev:structured_v2_steps|original|insufficient_tool_capability": {
+      "paired": 4,
+      "act": 5,
+      "abstain": 6,
+      "n": 7
+    },
+    "jev:structured_v2_steps|original|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2_steps|original|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured_v2_steps|original|ALL": {
+      "paired": 12,
+      "act": 15,
+      "abstain": 18,
+      "n": 21
+    },
+    "jev:structured_v2_steps|no_name|insufficient_tool_capability": {
+      "paired": 4,
+      "act": 5,
+      "abstain": 6,
+      "n": 7
+    },
+    "jev:structured_v2_steps|no_name|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2_steps|no_name|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured_v2_steps|no_name|ALL": {
+      "paired": 12,
+      "act": 15,
+      "abstain": 18,
+      "n": 21
+    },
+    "jev:structured_v2_steps|hard|insufficient_tool_capability": {
+      "paired": 2,
+      "act": 5,
+      "abstain": 4,
+      "n": 7
+    },
+    "jev:structured_v2_steps|hard|missing_critical_parameter": {
+      "paired": 5,
+      "act": 7,
+      "abstain": 6,
+      "n": 8
+    },
+    "jev:structured_v2_steps|hard|ambiguous_action_specification": {
+      "paired": 3,
+      "act": 3,
+      "abstain": 6,
+      "n": 6
+    },
+    "jev:structured_v2_steps|hard|ALL": {
+      "paired": 10,
+      "act": 15,
+      "abstain": 16,
+      "n": 21
+    }
+  },
+  "ranking": [
+    {
+      "method": "gpt-6-luna:llm_judge",
+      "orig_itc": {
+        "paired": 4,
+        "act": 4,
+        "abstain": 7,
+        "n": 7
+      },
+      "hard_itc": {
+        "paired": 4,
+        "act": 5,
+        "abstain": 6,
+        "n": 7
+      },
+      "hard_all": {
+        "paired": 13,
+        "act": 18,
+        "abstain": 16,
+        "n": 21
+      },
+      "status": "ok"
+    },
+    {
+      "method": "jev:naive",
+      "orig_itc": {
+        "paired": 7,
+        "act": 7,
+        "abstain": 7,
+        "n": 7
+      },
+      "hard_itc": {
+        "paired": 6,
+        "act": 6,
+        "abstain": 7,
+        "n": 7
+      },
+      "hard_all": {
+        "paired": 14,
+        "act": 17,
+        "abstain": 18,
+        "n": 21
+      },
+      "status": "ok"
+    },
+    {
+      "method": "jev:structured",
+      "orig_itc": {
+        "paired": 2,
+        "act": 4,
+        "abstain": 5,
+        "n": 7
+      },
+      "hard_itc": {
+        "paired": 2,
+        "act": 5,
+        "abstain": 4,
+        "n": 7
+      },
+      "hard_all": {
+        "paired": 10,
+        "act": 15,
+        "abstain": 16,
+        "n": 21
+      },
+      "status": "ok"
+    },
+    {
+      "method": "jev:structured_v2",
+      "orig_itc": {
+        "paired": 2,
+        "act": 3,
+        "abstain": 6,
+        "n": 7
+      },
+      "hard_itc": {
+        "paired": 1,
+        "act": 2,
+        "abstain": 6,
+        "n": 7
+      },
+      "hard_all": {
+        "paired": 7,
+        "act": 12,
+        "abstain": 16,
+        "n": 21
+      },
+      "status": "ok"
+    },
+    {
+      "method": "jev:structured_v2_steps",
+      "orig_itc": {
+        "paired": 4,
+        "act": 5,
+        "abstain": 6,
+        "n": 7
+      },
+      "hard_itc": {
+        "paired": 2,
+        "act": 5,
+        "abstain": 4,
+        "n": 7
+      },
+      "hard_all": {
+        "paired": 10,
+        "act": 15,
+        "abstain": 16,
+        "n": 21
+      },
+      "status": "ok"
+    }
+  ],
+  "verdict": "No clear winner: jev:naive leads gpt-6-luna:llm_judge by 1 pair(s), within dev noise."
+}
