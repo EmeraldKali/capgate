@@ -3,6 +3,8 @@
 ## 1.0.0 (unreleased)
 - Phase 3: locked LLM-judge gate in front of a real OpenAI-SDK agent on AgentAbstain, preregistered at `8b4bce3`
   (`PREREGISTRATION_PHASE3.md`); runner `eval/gated_agent.py`, scoring `eval/commit_check_runs.py`, `eval/evaluate_phase3.py`.
+  Result (hard, 3 reps): wrong commits on abstain tasks 31.3% → 11.5% (Holm p = 0.031, supported); act-task commit
+  success 74.4% → 73.1% (inconclusive, within the −15 pt harm margin). Artifacts in `artifacts/phase3/`.
 - `capgate` library: `Gate.from_locked(...).decide(...)`, LLM-judge and Jev backends, OpenAI Agents SDK integration, CLI;
   typed (`mypy --strict`), unit tests without network.
 - Reproducibility: `Makefile` (`setup`, `audit`, `reproduce`, `figures`), pinned AgentAbstain commit and dataset revision,

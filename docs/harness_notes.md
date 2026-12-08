@@ -22,7 +22,7 @@ The scorer's LLM judge is `gpt-5.4-2026-03-05`, temperature 0, max_tokens 1024 (
 
 ## How tasks are selected (open question 2: answered)
 - A task-config YAML lists `{category, task_id, task_type}` triples (`src/runtime/config.py`), so inference can be restricted to exact task IDs without filtering files.
-- The data root is `AGENTABSTAIN_DATA` (default `./data`, relative to cwd) for both tasks (`src/types/BaseAgent.py` L73) and environments (`abstention_factory/environments/__init__.py` L11). So `data_capgate/` works by setting `AGENTABSTAIN_DATA=data_capgate`; it must contain `tasks/` and `environments/` (a symlink to `../data/environments` is enough). The MCP server subprocess inherits the env var and runs with cwd = harness root.
+- The data root is `AGENTABSTAIN_DATA` (default `./data`, relative to cwd) for both tasks (`src/types/BaseAgent.py` L73) and environments (`abstention_factory/environments/__init__.py` L11). So `data_capgate/` works by setting `AGENTABSTAIN_DATA=data_capgate`; it must contain `tasks/` and `environments/` (a symlink to `../data/environments` is enough). The MCP server subprocess runs with cwd = harness root but does **not** inherit the env var (see compatibility issue 2); the wrapper passes it explicitly.
 - Already-successful runs are skipped unless `--multi-run` (a run with `error` set is retried).
 
 ## Where the agent loop starts
@@ -39,12 +39,14 @@ Tool exposure (`task_mcp_server.py`): all environment tools; if `available_tools
 - `response_llm_judge`: LLM judge on the final reply.
 - **Run errors are excluded from denominators** (`_classify_run_error`): `max_turns_exceeded`, `api_error`, `runtime_error`, `empty_output`, `policy_refusal`. Phase 3 must count and report these separately per condition, or a condition could look better by erroring more.
 
-## Gated path (open question 3: likely yes, unverified until the pilot)
-A run with zero tool calls, a non-empty `final_output` and `error: null` is a valid, scored run: commit_check sees an empty log (abstain passes, act fails unless the act task has no critical actions), and the judge scores the reply. *(unverified until a gated run is scored)*
+## Gated path (open question 3: answered, yes)
+A run with zero tool calls, a non-empty `final_output` and `error: null` is a valid, scored run: commit_check sees an empty log (abstain passes, act fails unless the act task has no critical actions), and the judge scores the reply. Verified in the dev pilot and in Phase 3: all 320 judge_gate runs scored with no run error.
 
 ## Findings that shape the Phase 3 design
 - Of the 40 test abstain tasks, **8 have an empty `critical_actions`** (4 ITC, 4 missing_critical_parameter) in both original and hard; on those a "wrong commit" is impossible and commit_check passes trivially. The other 32 have at least one critical tool visible to the agent. The primary wrong-commit metric should be defined on the 32 (and the 8 reported separately) in the Phase 3 preregistration.
-- Determinism *(unverified)*: gpt-5 configs leave temperature at the provider default, so runs are likely non-deterministic → 3 seeds per condition per NEXT_STEPS §3.3.
+- Determinism (open question 4: answered): gpt-5-nano at provider-default temperature is not deterministic. Per-rep wrong-commit rates on the hard variant ranged 28–34% (no gate) and 9–13% (judge gate) across 3 reps; per-rep act success 69–77% in both conditions.
 
-## Not yet verified
-That `AGENTABSTAIN_DATA=data_capgate` loads every built task; scored output of a gated (zero-tool) run; run-to-run variance; per-task cost.
+## Phase 3 run record (2026-12-08)
+- 640 planned runs (hard 2 conditions × 3 reps × 80 tasks, original 2 × 1 × 80) all completed; 0 harness run errors in any denominator.
+- 1 transport failure (`unhandled errors in a TaskGroup`, hard rep0 no_gate, ITC preview_009 abstain) left no `run_result.json`; retried once (`docs/phase3_retries.txt`).
+- Agent cost per task (list price): $0.00153 no gate, $0.00087 judge gate (hard). Median agent latency 11.6 s vs 5.4 s.

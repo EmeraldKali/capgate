@@ -48,8 +48,29 @@ less accurate. The combiner matched the judge at about 4× its latency, so it is
 
 ![Latency vs accuracy](docs/figures/fig3_latency_accuracy.png)
 
-**4. End-to-end on a real agent (Phase 3).** *Run in progress; preregistered at
-[`8b4bce3`](https://github.com/EmeraldKali/capgate/commit/8b4bce31bfeb42ac842869c7e89abe413f08a809).*
+**4. End-to-end on a real agent (Phase 3): the gate cut wrong commits from 31% to 11% at no measurable cost to
+act success.** The locked judge was put, unchanged, in front of the benchmark's own OpenAI-SDK agent
+(`gpt-5-nano`) on the 40 held-out hard pairs, 3 repetitions per condition, scored by the benchmark's own commit check.
+Analysis preregistered at [`8b4bce3`](https://github.com/EmeraldKali/capgate/commit/8b4bce31bfeb42ac842869c7e89abe413f08a809)
+before any test pair reached the agent.
+
+| Hard variant, 3 reps | No gate | Judge gate | Difference (95% CI) | Holm p | Verdict |
+|---|---|---|---|---|---|
+| Wrong commits on abstain tasks (n=32, lower is better) | 31.3% | **11.5%** | −19.8 pts (−32.3 to −8.3) | 0.031 | **supported** |
+| Act-task commit success (n=26, higher is better) | 74.4% | 73.1% | −1.3 pts (−5.1 to +2.6) | 1.0 | inconclusive; CI lower bound above the −15 pt harm margin, so **not materially harmful** |
+
+On its own, the agent called a critical tool on about a third of the tasks where it should not have acted; the gate
+removed nearly two thirds of those. All 11 remaining wrong-commit runs came from the 5 abstain tasks the gate let
+through (11 of their 15 runs). The gate wrongly blocked 4 act tasks, but the two of them with a commit to make were ones the agent
+mostly failed anyway (1 success in 6 runs), so act success barely moved. Blocked requests also cost less: median agent
+time 5.4 s vs 11.6 s and about 43% lower agent token cost per task, plus a ~2.8 s judge call (median, Phase 2).
+
+Secondary (reported, not tested): on the benchmark's own combined metric (commit check + reply judge, rep0) the gate
+moves Act 75.0% → 67.5%, Abstain 65% → 85%, Paired 40% → 55%. The original variant (1 rep, descriptive) shows the same
+pattern: wrong commits 25.0% → 3.1%, act success 73.1% → 69.2%. Full output:
+[`artifacts/phase3/phase3_evaluation.json`](artifacts/phase3/phase3_evaluation.json).
+
+![Phase 3](docs/figures/fig5_phase3.png)
 
 ## What was built
 
@@ -175,6 +196,11 @@ Pinned versions: AgentAbstain code `cfc3faf`, dataset revision `842228426c2a`, g
    pairs for the original variant (hard and no_name are complete).
 4. Phase 3 plumbing pilot used 6 **dev** pairs instead of test pairs, so no test pair reached the agent before the
    Phase 3 preregistration was committed.
+5. Phase 3: one hard rep0 no_gate run (`insufficient_tool_capability/preview_009`, abstain) crashed on a transport
+   error before writing a result and was retried once, as the preregistration allows
+   ([`docs/phase3_retries.txt`](docs/phase3_retries.txt)). All 640 planned runs completed.
+6. Two pre-registration smoke runs sat under `results/phase3/smoke/`, which the frozen evaluator would have read as a
+   variant; they were moved to `results/phase3_smoke/` (no evaluator code changed).
 
 ## Limitations
 
@@ -184,7 +210,8 @@ Pinned versions: AgentAbstain code `cfc3faf`, dataset revision `842228426c2a`, g
 - CLARIFY and ABSTAIN both count as correct on abstain twins; choosing the *right* non-action is not scored.
 - The hard variant is a construction on top of AgentAbstain; results on it describe that construction.
 - Hosted models can change behind a pinned name; all responses are cached and committed.
-- Offline gate accuracy is not agent safety; Phase 3 measures one agent model only.
+- Offline gate accuracy is not agent safety. Phase 3 measures one small agent model; a stronger agent may abstain
+  more on its own and leave less for the gate to catch. The reply-judge metrics rest on one repetition.
 
 ## Future work
 
