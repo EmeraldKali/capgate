@@ -73,7 +73,7 @@ available tools. It never sees the benchmark's labels or answers.
 - **Why useful work held up.** The gate wrongly blocked a few requests it should have allowed, but they were mostly
   ones the agent failed anyway.
 
-### 2. One LLM call beat four times the machinery
+### 2. A single LLM judge was the best gate design
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig2_gate_comparison-dark.png">
