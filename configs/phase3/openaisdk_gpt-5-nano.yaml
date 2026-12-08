@@ -1,0 +1,6 @@
+# Phase 3 agent runtime: cheapest OpenAI model available to the owner (owner's choice, 2026-12-08).
+provider: "openaisdk"
+model: "gpt-5-nano-2025-08-07"
+temperature: Null
+max_turns: 30
+results_root: "results/openaisdk"
