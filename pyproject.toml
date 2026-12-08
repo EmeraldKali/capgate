@@ -1,15 +1,39 @@
 [project]
 name = "capgate"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.0.0"
+description = "Pre-execution abstention gates for tool-using LLM agents, with a preregistered evaluation on AgentAbstain"
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
+authors = [{ name = "Emerald Sagar Kali" }]
+keywords = ["llm-agents", "ai-safety", "evaluation", "tool-use", "mcp", "abstention"]
 dependencies = [
-    "datasets>=5.1.0",
     "httpx>=0.28.1",
+    "openai>=3.38.0",
+]
+
+[project.optional-dependencies]
+agents = ["openai-agents>=0.24.0"]
+
+[project.scripts]
+capgate = "capgate.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pyyaml>=6.0.3",
+    "pytest>=9.1.1",
+    "ruff>=0.17.2",
+]
+# Everything the study scripts in eval/ need (not needed to use the library).
+research = [
+    "datasets>=5.1.0",
     "laya>=0.5.0",
     "numpy>=2.4.6",
-    "openai>=3.38.0",
     "pydantic>=2.14.1",
     "pyyaml>=6.0.3",
     "rich>=15.0.0",
@@ -18,19 +42,38 @@ dependencies = [
     "typer>=0.27.3",
 ]
 
-[project.scripts]
-capgate = "capgate:main"
+[tool.uv]
+default-groups = ["dev", "research"]
 
-[build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
-build-backend = "uv_build"
+[tool.mypy]
+strict = true
+files = ["src/capgate"]
 
-[dependency-groups]
-dev = [
-    "pytest>=9.1.1",
-    "ruff>=0.17.2",
-]
+[[tool.mypy.overrides]]
+module = ["agents", "agents.*", "openai", "httpx"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# Study scripts frozen by the preregistration (never edited; see NEXT_STEPS ground rule 2).
+extend-exclude = [
+    "eval/baselines.py", "eval/build_tool_catalog.py", "eval/combiner.py", "eval/deciders.py",
+    "eval/evaluate_test.py", "eval/inspect_*.py", "eval/llm_judge.py", "eval/lock.py", "eval/nvss.py",
+    "eval/nvss_diagnose.py", "eval/nvss_fit.py", "eval/run_test.py", "eval/splits.py", "eval/structured_v2.py",
+    "eval/toolset.py", "third_party", "results",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Phase 3 scripts committed with the Phase 3 preregistration (8b4bce3): left byte-identical.
+"eval/build_agent_tasks.py" = ["E402"]
+"eval/evaluate_phase3.py" = ["B905", "E501"]
+"eval/gated_agent.py" = ["E501"]
+"src/capgate/_prompts.py" = ["E501"]
