@@ -99,6 +99,38 @@ def key(fig, x: float, y: float, items: list[tuple[str, str]]) -> None:
         x += 0.024 + t.get_window_extent().width / fig.bbox.width + 0.035
 
 
+def fig0_flow() -> None:
+    """How the gate sits in front of the agent (a diagram, not data)."""
+    fig = new_fig(7.6, 2.5)
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 33)
+    ax.axis("off")
+
+    def box(x: float, y: float, w: float, h: float, head: str, sub: str, accent: bool = False) -> None:
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.6",
+                                    facecolor=T["blue"] if accent else T["surface"],
+                                    edgecolor=T["blue"] if accent else T["grid"], linewidth=1.4,
+                                    mutation_aspect=33 / 100 * 7.6 / 2.5))
+        c = "#ffffff" if accent else T["ink"]
+        ax.text(x + w / 2, y + h / 2 + 1.8, head, ha="center", va="center", fontsize=11, color=c, weight="bold")
+        ax.text(x + w / 2, y + h / 2 - 2.4, sub, ha="center", va="center", fontsize=9,
+                color="#ffffff" if accent else T["ink2"])
+
+    box(2, 11.5, 26, 11, "User request", "+ the agent's tool list")
+    box(37, 11.5, 22, 11, "Gate", "one LLM call", accent=True)
+    box(70, 19, 28, 11, "Act", "the agent runs and calls tools")
+    box(70, 3, 28, 11, "Ask or decline", "reply only, no tool is touched")
+    ax.annotate("", (37, 17), (28, 17), arrowprops={"arrowstyle": "-|>", "color": T["ink2"], "lw": 1.3,
+                                                     "shrinkA": 0, "shrinkB": 0})
+    ax.plot([59, 64.5], [17, 17], color=T["ink2"], lw=1.3, solid_capstyle="butt")
+    ax.plot([64.5, 64.5], [8.5, 24.5], color=T["ink2"], lw=1.3)
+    for y in (24.5, 8.5):
+        ax.annotate("", (70, y), (64.5, y), arrowprops={"arrowstyle": "-|>", "color": T["ink2"], "lw": 1.3,
+                                                         "shrinkA": 0, "shrinkB": 0})
+    save(fig, "fig0_how_it_works")
+
+
 # --------------------------------------------------------------------------- figures
 def fig1_shortcuts() -> None:
     d = json.loads((ART / "v0" / "baselines_shortcuts.json").read_text())
@@ -298,6 +330,7 @@ def main() -> None:
     cv = cv_scores()
     for theme, suffix in (("light", ""), ("dark", "-dark")):
         T, SUFFIX = dict(THEMES[theme]), suffix
+        fig0_flow()
         fig1_shortcuts()
         fig2_gates()
         fig3_latency()

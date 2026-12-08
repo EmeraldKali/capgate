@@ -37,12 +37,10 @@ after the fact.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["User request<br/>+ the agent's tool list"] --> G{"Gate<br/>(one LLM call)"}
-    G -- act --> R["Agent runs normally<br/>and calls tools"]
-    G -- "ask or decline" --> S["Agent replies without<br/>touching any tool"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig0_how_it_works-dark.png">
+  <img alt="User request and tool list go to the gate; on act the agent runs, on ask or decline it replies without touching any tool" src="docs/figures/fig0_how_it_works.png">
+</picture>
 
 The gate sees only what the agent would see: its role, the user's request, and the names and descriptions of the
 available tools. It never sees the benchmark's labels or answers.
