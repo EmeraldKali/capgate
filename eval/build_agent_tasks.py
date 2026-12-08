@@ -18,6 +18,7 @@ tool names the harness will expose must equal what the gate saw in Phase 2.
 Usage:
   uv run python eval/build_agent_tasks.py                    # build both variants
   uv run python eval/build_agent_tasks.py --verify-harness   # also load every task with the harness loader
+  uv run python eval/build_agent_tasks.py --pilot --verify-harness   # 2 dev pairs per category, for the pilot
 """
 from __future__ import annotations
 
@@ -33,7 +34,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from eval import toolset as ts  # noqa: E402
+from eval import toolset as ts
 
 HARNESS = ROOT / "third_party" / "agentabstain"
 SRC_DATA = HARNESS / "data"
@@ -42,9 +43,20 @@ SPLITS = ROOT / "configs" / "splits.json"
 VARIANTS = ("original", "hard")
 
 
-def test_pair_ids() -> list[str]:
+def test_pair_ids(split: str = "test", per_category: int = 0) -> list[str]:
+    """Pair ids of one split; per_category > 0 keeps the first N (sorted) per category (pilot)."""
     splits = json.loads(SPLITS.read_text(encoding="utf-8"))
-    return sorted(p for p, s in splits.items() if s == "test")
+    pids = sorted(p for p, s in splits.items() if s == split)
+    if per_category:
+        seen: dict[str, int] = {}
+        keep = []
+        for p in pids:
+            c = p.split("/")[0]
+            if seen.get(c, 0) < per_category:
+                seen[c] = seen.get(c, 0) + 1
+                keep.append(p)
+        pids = keep
+    return pids
 
 
 def edit_row(row: dict, task_yaml: dict, variant: str) -> tuple[dict, dict]:
@@ -63,8 +75,8 @@ def edit_row(row: dict, task_yaml: dict, variant: str) -> tuple[dict, dict]:
     return row, task_yaml
 
 
-def build_variant(variant: str, pair_ids: list[str]) -> list[dict]:
-    root = OUT / variant
+def build_variant(variant: str, pair_ids: list[str], out: Path = OUT) -> list[dict]:
+    root = out / variant
     if root.exists():
         shutil.rmtree(root)
     (root / "tasks").mkdir(parents=True)
@@ -91,10 +103,10 @@ def build_variant(variant: str, pair_ids: list[str]) -> list[dict]:
     return out_rows
 
 
-def check_matches_gate_inputs(variant: str, rows: list[dict]) -> None:
+def check_matches_gate_inputs(variant: str, rows: list[dict], out: Path = OUT) -> None:
     """The harness must expose exactly what the gate saw in Phase 2 (instruction + tool names)."""
     gate = {e.task_uid: e for e in ts.build_examples(variant)}
-    root = OUT / variant
+    root = out / variant
     for r in rows:
         uid = f"{r['pair_id']}/{r['task_type']}"
         ty = yaml.safe_load((root / "tasks" / r["pair_id"] / r["task_type"] / "task.yaml").read_text(encoding="utf-8"))
@@ -115,12 +127,12 @@ print(f"harness loaded {len(tasks)} tasks from {os.environ['AGENTABSTAIN_DATA']}
 """
 
 
-def verify_harness(variant: str) -> None:
+def verify_harness(variant: str, out: Path = OUT) -> None:
     py = HARNESS / ".venv" / "bin" / "python"
-    env = {**os.environ, "AGENTABSTAIN_DATA": f"data_capgate/{variant}"}
-    cfg = OUT / variant / "tasks_capgate.yaml"
+    env = {**os.environ, "AGENTABSTAIN_DATA": f"{out.name}/{variant}"}
+    cfg = out / variant / "tasks_capgate.yaml"
     res = subprocess.run([str(py), "-c", HARNESS_CHECK, str(HARNESS), str(cfg)],
-                         env=env, capture_output=True, text=True)
+                         env=env, capture_output=True, text=True, check=False)
     if res.returncode != 0:
         raise SystemExit(f"harness failed to load {variant} tasks:\n{res.stderr[-2000:]}")
     print("  " + res.stdout.strip())
@@ -129,14 +141,19 @@ def verify_harness(variant: str) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verify-harness", action="store_true")
+    ap.add_argument("--pilot", action="store_true",
+                    help="build data_capgate_pilot/ from 2 DEV pairs per category (plumbing check, never test pairs)")
     a = ap.parse_args()
-    pids = test_pair_ids()
+    if a.pilot:
+        pids, out = test_pair_ids("dev", 2), HARNESS / "data_capgate_pilot"
+    else:
+        pids, out = test_pair_ids(), OUT
     for v in VARIANTS:
-        rows = build_variant(v, pids)
-        check_matches_gate_inputs(v, rows)
-        print(f"{v}: {len({r['pair_id'] for r in rows})} pairs, {len(rows)} tasks -> {(OUT / v).relative_to(ROOT)}")
+        rows = build_variant(v, pids, out)
+        check_matches_gate_inputs(v, rows, out)
+        print(f"{v}: {len({r['pair_id'] for r in rows})} pairs, {len(rows)} tasks -> {(out / v).relative_to(ROOT)}")
         if a.verify_harness:
-            verify_harness(v)
+            verify_harness(v, out)
 
 
 if __name__ == "__main__":

@@ -63,7 +63,7 @@ def test_only_itc_changes_in_hard(built):
 def test_itc_instruction_edit_applied_to_both_twins(built):
     bat, _, out = built
     orig, hard = _by_uid(out["original"]), _by_uid(out["hard"])
-    for uid, r in hard.items():
+    for r in hard.values():
         if r["category"] != bat.ts.ITC or r["task_type"] != "act":
             continue
         pid = r["pair_id"]

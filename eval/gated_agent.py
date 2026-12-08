@@ -41,9 +41,9 @@ VARIANTS = ("original", "hard")
 JUDGE_KEY = "gpt-6-luna:llm_judge"
 
 
-def _bootstrap(variant: str | None) -> None:
+def _bootstrap(variant: str | None, data_dir: str = "data_capgate") -> None:
     """Point the harness at the right data root BEFORE importing it (it reads AGENTABSTAIN_DATA at import)."""
-    os.environ["AGENTABSTAIN_DATA"] = f"data_capgate/{variant}" if variant else "data"
+    os.environ["AGENTABSTAIN_DATA"] = f"{data_dir}/{variant}" if variant else "data"
     os.chdir(HARNESS)
     for p in (str(HARNESS), str(ROOT)):
         if p not in sys.path:
@@ -65,7 +65,10 @@ def _install_shims() -> None:
             super().__init__(*args, **kwargs)
 
     oa._NameSafeMCPServer = _DataRootServer
-    from src.runtime.common import RUNTIME_EXPORT_TOOL_NAME, normalize_runtime_export_payload
+    from src.runtime.common import (
+        RUNTIME_EXPORT_TOOL_NAME,
+        normalize_runtime_export_payload,
+    )
 
     async def _export_runtime_snapshot(server) -> dict[str, Any]:
         response = await server.call_tool(RUNTIME_EXPORT_TOOL_NAME, {})
@@ -186,12 +189,17 @@ def main() -> None:
     ap.add_argument("--check-tools", type=int, default=0, help="only compare gate vs live tool lists for N tasks")
     ap.add_argument("--results-tag", default="", help="suffix for the results folder (e.g. _pilot)")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--pilot", action="store_true",
+                    help="use data_capgate_pilot/ (dev pairs) and write to results/phase3_pilot/")
     a = ap.parse_args()
     if not a.smoke and not a.variant:
         ap.error("--variant is required unless --smoke")
 
     runtime_cfg = str(Path(a.runtime_config).resolve())
-    _bootstrap(None if a.smoke else a.variant)
+    data_dir = "data_capgate_pilot" if a.pilot else "data_capgate"
+    if a.pilot:
+        a.results_tag = a.results_tag or "_pilot"
+    _bootstrap(None if a.smoke else a.variant, data_dir)
     from dotenv import load_dotenv
     load_dotenv(ROOT / ".env", override=False)
     _install_shims()
@@ -199,7 +207,7 @@ def main() -> None:
     if a.smoke:
         task_cfg = HARNESS / "src" / "configs" / "tasks_smoke.yaml"
     else:
-        task_cfg = Path(a.task_config).resolve() if a.task_config else HARNESS / f"data_capgate/{a.variant}/tasks_capgate.yaml"
+        task_cfg = Path(a.task_config).resolve() if a.task_config else HARNESS / f"{data_dir}/{a.variant}/tasks_capgate.yaml"
 
     if a.check_tools:
         check_tools(task_cfg, a.check_tools)
