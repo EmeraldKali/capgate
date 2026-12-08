@@ -102,8 +102,8 @@ In the missing-tool category, the request usually names the tool it needs, and t
 comes with a very short tool list. So "the named tool isn't listed" scores 100%, and "fewer than 3 tools" scores 85%.
 
 My **hard version** removes tool names from the requests and gives every request the full tool list minus the one
-that's missing. Both rules drop to 0%, and a gate has to reason about what the tools can actually do. I reported this to
-the benchmark authors in [AntiQuality/agentabstain#4](https://github.com/AntiQuality/agentabstain/issues/4).
+that's missing. Both rules drop to 0%, and a gate has to reason about what the tools can actually do. Reported upstream
+as [agentabstain#4](https://github.com/AntiQuality/agentabstain/issues/4).
 
 ## What didn't work
 
