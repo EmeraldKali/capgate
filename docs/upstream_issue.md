@@ -1,6 +1,9 @@
 # Issue text for AntiQuality/agentabstain
 
-Two separate issues, one topic each. Everything below the title lines is the issue body as posted.
+Two separate issues, one topic each, filed on 2026-12-08 as
+[AntiQuality/agentabstain#4](https://github.com/AntiQuality/agentabstain/issues/4) (benchmark loophole) and
+[AntiQuality/agentabstain#5](https://github.com/AntiQuality/agentabstain/issues/5) (harness bugs).
+Everything below the title lines is the issue body as posted (line breaks inside paragraphs were joined when posting).
 
 ---
 
