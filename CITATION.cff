@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CapGate, please cite it and the AgentAbstain benchmark it evaluates on."
+title: "CapGate: Pre-execution abstention gates for tool-using agents"
+type: software
+authors:
+  - family-names: "Kali"
+    given-names: "Emerald Sagar"
+repository-code: "https://github.com/EmeraldKali/capgate"
+license: MIT
+version: 1.0.0
+keywords: [llm-agents, ai-safety, evaluation, tool-use, abstention, preregistration]
+references:
+  - type: software
+    title: "AgentAbstain"
+    authors:
+      - name: "AgentAbstain authors"
+    repository-code: "https://github.com/AntiQuality/agentabstain"
+    url: "https://huggingface.co/datasets/antiquality/agentabstain"
+    notes: "Benchmark code (MIT) and dataset (CC BY 4.0). The dataset is not redistributed in this repository."
