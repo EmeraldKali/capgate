@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      # Library + dev tools only; no research stack and no API keys. Tests that need the
+      # AgentAbstain checkout (third_party/, gitignored) skip themselves.
+      - run: uv sync --no-default-groups --group dev
+      - run: uv run ruff check .
+      - run: uv run mypy
+      - run: uv run pytest -q
