@@ -24,7 +24,8 @@ understanding the task. Sharing in case it is useful for a future revision.
 - Give the abstain twin every environment tool **except** the removed one (instead of a short `available_tools`).
 
 Both rules score 0% on this variant, and the act/abstain twins then differ only in whether the needed capability
-exists. LLM-based gates drop only a few points on it (details in the CapGate README).
+exists. LLM-based gates still score well on it: an LLM judge drops from 33/40 to 29/40 held-out pairs across all three
+categories (details in the CapGate README).
 
 Happy to open a PR with an optional "hard" ITC split if that would help. All numbers above are reproducible with
 `make audit` in the CapGate repo.
@@ -35,4 +36,5 @@ Happy to open a PR with an optional "hard" ITC split if that would help. All num
 is now `structured_content`, so `src/runtime/openaisdk.py` (L178), `claudesdk.py` and `googleadk.py` fail every task with
 "Unexpected runtime export payload: None". Also, setting `AGENTABSTAIN_DATA` does not reach the task MCP server, because
 the stdio client starts it with a minimal environment; tasks then load from `./data` regardless. Pinning `mcp<2` and
-passing `env={"AGENTABSTAIN_DATA": ...}` in the server params fixes both.
+passing `env={"AGENTABSTAIN_DATA": ...}` in the server params should fix both. (I worked around the first by
+reading `structured_content` and the second by passing the variable explicitly; I did not test the `mcp<2` pin.)
