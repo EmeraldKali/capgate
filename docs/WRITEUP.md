@@ -24,8 +24,9 @@ starts. CapGate asks three things:
 - **Splits.** By pair, seed 42: calibration 41 / dev 21 / test 40. Thresholds were fit on the 63 non-test pairs.
 - **Gates.** An LLM judge (`gpt-6-luna`), a fast typed decision model (Jev `jev-1.14.0`), a structured per-step
   tool-matching pipeline, and a logistic-regression combiner over 8 gate signals.
-- **Preregistration.** Phase 2 (settings and prompt hashes) was committed at `f5a6a37` before the test split was
-  read, and the test ran once. Phase 3 was committed at `8b4bce3` before any test pair reached the agent.
+- **Preregistration.** The gate-comparison plan (settings and prompt hashes) was committed at `f5a6a37` before the
+  test split was read, and the test ran once. The real-agent plan was committed at `8b4bce3` before any test pair
+  reached the agent. (In file names these are "Phase 2" and "Phase 3"; development is "Phase 1".)
 
 ## 3. Finding 1: one benchmark category is solvable by a shortcut
 
@@ -36,6 +37,11 @@ abstain twin is given a tiny tool list (0–5 tools). Two one-line rules exploit
 |---|---|---|
 | "The instruction names a tool that is not visible" | **100%** | 0% |
 | "Fewer than 3 tools" | 85% | 0% |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/fig1_shortcut_audit-dark.png">
+  <img alt="Shortcut rules on the original benchmark and the hard version" src="figures/fig1_shortcut_audit.png">
+</picture>
 
 CapGate's **hard** variant removes every tool-naming sentence from both twins and gives the abstain twin every
 environment tool except the missing one. Both rules then score 0%, and the category requires reasoning about whether
@@ -49,6 +55,16 @@ the available tools can do the job. A draft upstream issue is in [`upstream_issu
 | Combiner | 28/40 (70%), 55–82% | ~10.4 s |
 | Jev (fast) | 21/40 (52%), 38–68% | 0.25 s |
 | Structured | 17/40 (42%), 28–57% | 7.4 s |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/fig2_gate_comparison-dark.png">
+  <img alt="Held-out accuracy of the four gates" src="figures/fig2_gate_comparison.png">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/fig4_cv_vs_test-dark.png">
+  <img alt="Cross-validation against held-out test accuracy" src="figures/fig4_cv_vs_test.png">
+</picture>
 
 None of the three preregistered comparisons survived Holm correction (p = 1.0, 0.078, 0.064), so all are reported as
 inconclusive. With 40 pairs, differences under roughly 15–20 points cannot be resolved.
@@ -80,6 +96,11 @@ deterministic commit check. That is 480 runs, plus 160 descriptive runs on the o
 | Commit success, 26 operational act tasks | 74.4% | 73.1% | −1.3 pts (−5.1, +2.6) | 1.0 | inconclusive; not materially harmful (CI above −15) |
 
 Per-rep wrong-commit rates did not overlap: 28–34% without the gate, 9–13% with it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/fig5_agent_test-dark.png">
+  <img alt="Wrong actions and completed actions with and without the gate" src="figures/fig5_agent_test.png">
+</picture>
 
 **Where the effect comes from** (exploratory, not preregistered):
 
@@ -115,13 +136,13 @@ Per-rep wrong-commit rates did not overlap: 28–34% without the gate, 9–13% w
   (`gated_run`). The prompts are copied into the library and guarded by their SHA-256 hashes, so the package cannot
   drift from what was evaluated.
 - **Quality gates.** mypy strict, ruff and pytest run in CI, which never calls a paid API. `make reproduce`
-  re-scores Phase 1, Phase 2 and Phase 3 from committed artifacts and checks they match exactly.
-- **Cost.** Agent tokens for all 640 Phase 3 runs came to about $0.75 at list price. With the reply judge, Phase 3
+  re-scores development, the gate comparison and the real-agent test from committed artifacts and checks they match exactly.
+- **Cost.** Agent tokens for all 640 real-agent runs came to about $0.75 at list price. With the reply judge, the test
   stayed under its preregistered $3 stop rule.
 
 ## 8. Next
 
-- Repeat Phase 3 with stronger agents and the reply judge on every run.
+- Repeat the real-agent test with stronger agents and the reply judge on every run.
 - Give the gate environment state.
 - Score CLARIFY vs ABSTAIN separately.
 - Calibrate the judge so its threshold gives a usable operating curve.

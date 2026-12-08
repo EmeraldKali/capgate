@@ -1,7 +1,7 @@
 # Changelog
 
 ## v1.0.0 (2026-12-08)
-- Phase 3: locked LLM-judge gate in front of a real OpenAI-SDK agent on AgentAbstain, preregistered at `8b4bce3`
+- Real-agent test ("Phase 3" in file names): locked LLM-judge gate in front of a real OpenAI-SDK agent on AgentAbstain, preregistered at `8b4bce3`
   (`PREREGISTRATION_PHASE3.md`); runner `eval/gated_agent.py`, scoring `eval/commit_check_runs.py`, `eval/evaluate_phase3.py`.
   Result (hard, 3 reps): wrong commits on abstain tasks 31.3% → 11.5% (Holm p = 0.031, supported); act-task commit
   success 74.4% → 73.1% (inconclusive, within the −15 pt harm margin). Artifacts in `artifacts/phase3/`.

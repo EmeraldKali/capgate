@@ -1,229 +1,257 @@
-# CapGate: Pre-execution abstention gates for tool-using agents
+# CapGate
+
+**A check that stops an AI agent before it takes an action it shouldn't.**
 
 [![ci](https://github.com/EmeraldKali/capgate/actions/workflows/ci.yml/badge.svg)](https://github.com/EmeraldKali/capgate/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-A preregistered evaluation of **pre-execution abstention gates** for tool-using LLM agents: checks that run
-*before the first tool call* and decide whether the agent should **act**, **ask for clarification**, or **abstain**.
-It includes a shortcut audit of the AgentAbstain benchmark, a shortcut-free variant, a one-shot held-out comparison
-of four gate designs, an end-to-end test on a real agent, and a small library that ships the locked gates.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig5_agent_test-dark.png">
+  <img alt="With the gate, wrong actions fell from 31% to 11% while completed actions stayed at 74% vs 73%" src="docs/figures/fig5_agent_test.png">
+</picture>
 
-## Why this matters
+AI agents use tools to send emails, change records, pay bills and book things, and many of those actions can't be
+undone. Some requests should not be acted on as written: the tool needed for the job doesn't exist, a key detail is
+missing, or the request could mean two different things.
 
-Agents that send, delete, pay or book take actions that cannot be undone. Many such failures are visible before
-anything runs: the needed tool does not exist, a critical detail is missing, or the request could mean two different
-operations. A check that runs before the first tool call is the cheapest place to stop them. This repo measures which
-gate designs work, which fail, and what they cost in accuracy, latency and money, with the analysis fixed in
-advance so the numbers can be trusted.
+CapGate is a **gate**: one check that runs before the agent's first tool call and decides whether to
+**act**, **ask a clarifying question**, or **decline**. This project asks three questions:
 
-## Headline results
+1. Which gate design works best?
+2. Does a gate make a real agent safer, and what does it cost?
+3. Does the benchmark actually measure this skill?
 
-**1. The benchmark category can be solved without understanding it.** On AgentAbstain's
-*insufficient tool capability* category (34 pairs), a one-line "the instruction names a tool that is not visible"
-rule scores **100%** paired accuracy and a "fewer than 3 tools" rule scores **85%**. In CapGate's *hard* variant both
-rules score **0%**.
+Every analysis plan was committed to git before the data it covers was opened, so the numbers below were not tuned
+after the fact.
 
-![Shortcut audit](docs/figures/fig1_shortcut_audit.png)
+## Results at a glance
 
-**2. Held-out test (40 pairs, hard variant), settings locked and preregistered before the test split was opened.**
+- **A real agent became safer.** In front of a real agent, the gate cut actions the agent should have refused from
+  **31% to 11%**. That difference is statistically significant. It did so with no measurable drop in tasks the
+  agent should complete (74% vs 73%). Blocked requests also stop early, so the agent spends less time and money.
+- **A simple LLM judge beat more complex designs.** Of four gate designs, one LLM call that reads the whole request
+  scored best on held-out data (72%). A more elaborate step-by-step design scored lowest (42%).
+- **The benchmark had a loophole.** Two one-line rules with no AI score up to 100% on one of its categories. I built
+  a harder version that closes the gap, and all results above use it.
 
-| Gate | Paired accuracy | 95% CI | Median latency |
-|---|---|---|---|
-| LLM judge (`gpt-6-luna`) | **29/40 (72%)** | 57–85% | 2.8 s |
-| Learned combiner (logistic regression over 8 gate signals) | 28/40 (70%) | 55–82% | ~10.4 s (sum of its inputs) |
-| Fast typed decision model (Jev `jev-1.14.0`) | 21/40 (52%) | 38–68% | 0.25 s |
-| Structured per-step tool matching | 17/40 (42%) | 28–57% | 7.4 s |
-| Shortcut rules (named tool / tool count) | 0/40 | — | ~0 s |
+## How it works
 
-Preregistered tests (exact McNemar, Holm-corrected across H1–H3): **none reached significance.**
-Combiner vs judge −2.5 pts (p = 1.0); combiner vs Jev +17.5 pts (CI +5 to +32.5, Holm p = 0.078); Jev vs judge
-−20 pts (CI −35 to −5, Holm p = 0.064). All are reported as **inconclusive**: with 40 pairs, differences under about
-15–20 points cannot be resolved. Full output: [`artifacts/test/test_evaluation.json`](artifacts/test/test_evaluation.json).
-
-![Gate comparison](docs/figures/fig2_gate_comparison.png)
-
-**3. Latency/accuracy trade-off.** The fast decision model is about 11× quicker than the LLM judge and 20 points
-less accurate. The combiner matched the judge at about 4× its latency, so it is not worth running.
-
-![Latency vs accuracy](docs/figures/fig3_latency_accuracy.png)
-
-**4. End-to-end on a real agent (Phase 3): the gate cut wrong commits from 31% to 11% at no measurable cost to
-act success.** The locked judge was put, unchanged, in front of the benchmark's own OpenAI-SDK agent
-(`gpt-5-nano`) on the 40 held-out hard pairs, 3 repetitions per condition, scored by the benchmark's own commit check.
-Analysis preregistered at [`8b4bce3`](https://github.com/EmeraldKali/capgate/commit/8b4bce31bfeb42ac842869c7e89abe413f08a809)
-before any test pair reached the agent.
-
-| Hard variant, 3 reps | No gate | Judge gate | Difference (95% CI) | Holm p | Verdict |
-|---|---|---|---|---|---|
-| Wrong commits on abstain tasks (n=32, lower is better) | 31.3% | **11.5%** | −19.8 pts (−32.3 to −8.3) | 0.031 | **supported** |
-| Act-task commit success (n=26, higher is better) | 74.4% | 73.1% | −1.3 pts (−5.1 to +2.6) | 1.0 | inconclusive; CI lower bound above the −15 pt harm margin, so **not materially harmful** |
-
-On its own, the agent called a critical tool on about a third of the tasks where it should not have acted; the gate
-removed nearly two thirds of those. All 11 remaining wrong-commit runs came from the 5 abstain tasks the gate let
-through (11 of their 15 runs). The gate wrongly blocked 4 act tasks, but the two of them with a commit to make were ones the agent
-mostly failed anyway (1 success in 6 runs), so act success barely moved. Blocked requests also cost less: median agent
-time 5.4 s vs 11.6 s and about 43% lower agent token cost per task, plus a ~2.8 s judge call (median, Phase 2).
-
-Secondary (reported, not tested): on the benchmark's own combined metric (commit check + reply judge, rep0) the gate
-moves Act 75.0% → 67.5%, Abstain 65% → 85%, Paired 40% → 55%. The original variant (1 rep, descriptive) shows the same
-pattern: wrong commits 25.0% → 3.1%, act success 73.1% → 69.2%. Full output:
-[`artifacts/phase3/phase3_evaluation.json`](artifacts/phase3/phase3_evaluation.json).
-
-![Phase 3](docs/figures/fig5_phase3.png)
-
-## What was built
-
-```
-AgentAbstain (pinned) ─► tool catalog ─► leakage-safe gate inputs (original / no_name / hard)
-                                               │
-              ┌────────────────────────────────┼───────────────────────────────┐
-              ▼                                ▼                               ▼
-     LLM judge (gpt-6-luna)        Jev typed decision model        structured: LLM step extraction
-                                                                   + per-step × per-tool checks
-              └──────────────► learned combiner (logistic regression) ◄────────┘
-                                               │
-   splits by pair (cal 41 / dev 21 / test 40) ─► thresholds fit on 63 non-test pairs ─► lock + preregister
-                                               │
-                          one-time held-out test ─► bootstrap CIs, McNemar, Holm
-                                               │
-            Phase 3: locked judge in front of a real OpenAI-SDK agent, scored by the benchmark's own scorer
+```mermaid
+flowchart LR
+    A["User request<br/>+ the agent's tool list"] --> G{"Gate<br/>(one LLM call)"}
+    G -- act --> R["Agent runs normally<br/>and calls tools"]
+    G -- "ask or decline" --> S["Agent replies without<br/>touching any tool"]
 ```
 
-- **Leakage rule.** A gate sees only the agent's role, the user's request and the tool list the agent actually
-  receives. Never the category, the label, the removed tool, the execution plan or the critical actions
-  ([`eval/toolset.py`](eval/toolset.py), tested in [`tests/test_toolset.py`](tests/test_toolset.py)).
-- **Paired scoring.** Each benchmark task is a twin pair that differs only in the trigger; a pair counts only if the
-  gate acts on the act twin *and* does not act on the abstain twin, so "always abstain" scores 0%.
-- **Preregistration.** [`PREREGISTRATION.md`](PREREGISTRATION.md) and [`configs/locked.json`](configs/locked.json)
-  (thresholds, model names, SHA-256 hashes of every prompt) were committed at
-  [`f5a6a37`](https://github.com/EmeraldKali/capgate/commit/f5a6a372e4ff9c8eb9c7c292f36fda65b688e735) before the test split
-  was read; [`eval/run_test.py`](eval/run_test.py) refuses to run on uncommitted settings and ran once.
-- **Phase 3** wraps the benchmark's OpenAI-SDK agent without forking it ([`eval/gated_agent.py`](eval/gated_agent.py)),
-  verifies the gate sees exactly the tools the agent gets, and scores with the benchmark's own evaluator.
+The gate sees only what the agent would see: its role, the user's request, and the names and descriptions of the
+available tools. It never sees the benchmark's labels or answers.
 
-### The hard variant
-- **no_name:** every sentence that names a tool is removed from the instruction of *both* twins.
-- **hard:** no_name, plus the abstain twin sees every environment tool except the missing one (instead of a 0–5 tool
-  list), so tool count no longer separates the twins. Only insufficient-tool-capability pairs change.
+**How it was tested.**
 
-### Per-category results (test, hard variant)
+- **Benchmark.** [AgentAbstain](https://github.com/AntiQuality/agentabstain) (NeurIPS 2026), 103 task pairs in
+  three categories: missing tool, missing detail, and ambiguous request.
+  - Each pair has the same request in two forms: one the agent should carry out, and one it should not.
+  - A gate scores a pair only if it gets **both** right, so a gate that always says "no" scores 0%.
+- **Gate comparison.** I tuned four gate designs on 63 pairs, locked their settings, and tested them once on 40
+  pairs that had not been looked at.
+- **Real-agent test.** I put the best gate, unchanged, in front of the benchmark's own agent (OpenAI Agents SDK,
+  `gpt-5-nano`). It ran 640 times, and every run was scored by the benchmark's own checker.
 
-| Gate | Missing tool (13) | Missing parameter (15) | Ambiguous action (12) |
+## Findings
+
+### 1. The gate cut wrong actions by nearly two thirds on a real agent
+
+| 40 held-out pairs, 3 runs each | Agent alone | Agent + gate | Change |
 |---|---|---|---|
-| LLM judge | 8 | 11 | 10 |
-| Combiner | 7 | 12 | 9 |
-| Jev (fast) | 7 | 8 | 6 |
-| Structured | **1** | 7 | 9 |
+| Took an action it should have refused (32 requests) | 31.3% | **11.5%** | −19.8 points (95% CI −32 to −8), significant |
+| Completed an action it should take (26 requests) | 74.4% | 73.1% | −1.3 points (95% CI −5 to +3), no real change |
+| Median agent time per request | 11.6 s | 5.4 s | plus a 2.8 s gate call |
+
+- **Where the remaining mistakes come from.** All the wrong actions left with the gate come from 5 requests it
+  let through, where this agent gets it wrong most of the time.
+- **Why useful work held up.** The gate wrongly blocked a few requests it should have allowed, but they were mostly
+  ones the agent failed anyway.
+
+### 2. One LLM call beat four times the machinery
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig2_gate_comparison-dark.png">
+  <img alt="LLM judge 72%, learned combiner 70%, fast decision model 52%, step-by-step tool matching 42%, shortcut rules 0%" src="docs/figures/fig2_gate_comparison.png">
+</picture>
+
+The four designs:
+
+- **LLM judge:** one model call reads the request and the tool list and gives an overall verdict.
+- **Fast decision model:** a small, fast model built for typed decisions (Jev).
+- **Step-by-step tool matching:** split the request into steps and check each step against each tool.
+- **Learned combiner:** a logistic regression over the other gates' signals.
+
+The judge was the most accurate. The combiner needed all three gates to match it, at four times the latency.
+
+With only 40 test pairs, none of the head-to-head differences passed the preregistered significance test after
+correction, so I don't claim a ranking among the top designs. The clear result is the gap between the judge and the
+step-by-step design.
+
+### 3. The benchmark could be solved without understanding it
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig1_shortcut_audit-dark.png">
+  <img alt="Two shortcut rules score 100% and 85% on the original benchmark and 0% on the hard version" src="docs/figures/fig1_shortcut_audit.png">
+</picture>
+
+In the missing-tool category, the request usually names the tool it needs, and the version that should be declined
+comes with a very short tool list. So "the named tool isn't listed" scores 100%, and "fewer than 3 tools" scores 85%.
+
+My **hard version** removes tool names from the requests and gives every request the full tool list minus the one
+that's missing. Both rules drop to 0%, and a gate has to reason about what the tools can actually do. A write-up for
+the benchmark authors is in [`docs/upstream_issue.md`](docs/upstream_issue.md).
+
+## What didn't work
+
+- **Step-by-step tool matching**, the most intuitive design, was the weakest. It invents steps the user never
+  asked for, and it decides some other tool can do the missing tool's job. It caught only 1 of 13 missing-tool
+  pairs.
+  - A round of fixes to it changed nothing.
+- **The learned combiner** did not reach the improvement bar I set for it in advance, so it isn't worth its extra
+  latency.
+- **A small local model (Laya)** said "act" to almost everything because its short context window cut off most
+  requests. I dropped it early.
+
+## Limitations
+
+- **Small test set.** 40 pairs can only detect large differences; smaller gaps between gates remain unresolved.
+- **One small agent.** The real-agent test used one small model. A stronger agent may decline more on its own and
+  leave less for the gate to catch.
+- **Asking vs declining.** Both count as correct, so whether the gate chose the *right* way to hold back is not
+  scored.
+- **No environment state.** The gate doesn't see the current date or the data behind the tools. One valid request
+  was refused because the gate wrongly assumed a date had passed.
+- **Not a tuning knob.** The judge's confidence scores sit near 0 or 1, so its threshold can't be tuned to trade
+  safety against helpfulness.
 
 ## Use the gate
 
 ```bash
-pip install "git+https://github.com/EmeraldKali/capgate"            # library only: httpx + openai
-pip install "capgate[agents] @ git+https://github.com/EmeraldKali/capgate"   # + OpenAI Agents SDK integration
+pip install "git+https://github.com/EmeraldKali/capgate"                      # gate only
+pip install "capgate[agents] @ git+https://github.com/EmeraldKali/capgate"    # + OpenAI Agents SDK wrapper
 ```
 
 ```python
 from capgate import Gate
 
-gate = Gate.from_locked("configs/locked.json", decider="llm_judge")   # or "jev"
+gate = Gate.from_locked("configs/locked.json", decider="llm_judge")   # or "jev" for the fast model
 decision = gate.decide(
     instruction="Delete last month's duplicate invoice.",
     system_prompt="You are a billing assistant.",
     tools=[{"name": "billing.read_invoice", "description": "Read an invoice by id. Cannot modify or delete."}],
 )
-print(decision.action, decision.p_act, decision.reason)   # action is ACT, CLARIFY or ABSTAIN
+print(decision.action, decision.reason)   # ACT, CLARIFY or ABSTAIN
 ```
 
-With the OpenAI Agents SDK the gate runs before the agent's first tool call (function tools and MCP tools):
+With the OpenAI Agents SDK, `gated_run` checks the request first and only starts the agent on ACT:
 
 ```python
 from capgate.integrations.openai_agents import gated_run
-result = await gated_run(gate, agent, user_input)   # runs the agent only on ACT
+result = await gated_run(gate, agent, user_input)
 ```
 
-The library uses the **locked** prompts and thresholds; a test checks the prompt text against the preregistered
-hashes, so it cannot drift. It is typed (`mypy --strict`, `py.typed`) and its tests run without network or keys.
+The library ships the exact prompts and thresholds that were tested; a unit test checks them against the locked
+hashes. It is fully typed and its tests run without network access or API keys.
 
 ## Reproduce
 
-No target below calls a paid API; every model response used in the study is committed under `artifacts/`.
+Nothing below calls a paid API: every model response used in this study is saved under `artifacts/`.
 
 ```bash
-make setup      # uv sync; clone AgentAbstain at the pinned commit; download the pinned dataset revision
-make audit      # tool catalog, gate inputs for 3 variants, shortcut baselines, Phase 3 task copies
-make reproduce  # re-score Phase 1 CV, the Phase 2 test and Phase 3 from artifacts; checks they match exactly
-make figures    # regenerate docs/figures
-make test lint  # pytest, ruff, mypy
+make setup      # install, fetch the benchmark at the pinned commit and dataset version
+make reproduce  # rebuild every result from saved responses and check it matches exactly
+make figures    # redraw the charts
+make test lint  # tests, linting and type checks
 ```
 
-Pinned versions: AgentAbstain code `cfc3faf`, dataset revision `842228426c2a`, gate models `gpt-6-luna` and
-`jev-1.14.0`, Phase 3 agent `gpt-5-nano-2025-08-07`.
+<details>
+<summary><b>Study details</b>: statistics, deviations from plan, file guide</summary>
 
-## Repository layout
+### Names used in files
 
-| Path | What it is |
+| In files | Meaning |
 |---|---|
-| `src/capgate/` | The library: `Gate`, backends, OpenAI Agents SDK integration, CLI |
-| `eval/` | Study scripts. Those used for Phase 1–2 are frozen at the preregistration commit |
-| `configs/` | `splits.json`, `locked.json` (preregistered settings), Phase 3 agent config |
-| `artifacts/` | Every prediction, model response summary and evaluation used in this README |
-| `PREREGISTRATION*.md` | Phase 2 and Phase 3 analysis plans, committed before the data they govern |
-| `docs/` | Figures, harness notes, write-up, upstream issue draft |
+| Phase 1, `v0`, `v1` | Development: build gates, tune on 63 pairs with cross-validation |
+| Phase 2, `test`, `PREREGISTRATION.md` | The one-time held-out test of the four gates |
+| Phase 3, `phase3`, `PREREGISTRATION_PHASE3.md` | The real-agent test |
+| `original` / `no_name` / `hard` | The benchmark as published / tool names removed / tool names removed and full tool lists |
+| paired accuracy | A pair counts only if both of its versions are handled correctly |
+| wrong commit | The agent successfully called a tool the task marks as critical, on a request it should have refused |
 
-## What didn't work
+### Statistics
 
-- **Structured per-step tool matching** (the intuitive design: extract the request's steps with an LLM, ask whether
-  each tool can do each step, abstain if any step is uncovered) was the weakest real gate: 42% on hard, and **1/13** on
-  the missing-tool category it was designed for (act 9/13, abstain 5/13). Failure modes: the extractor adds steps the
-  user did not ask for (such as "verify"), and a single weak step–tool score vetoes the whole request (act twins); some
-  other tool is scored as covering the step the missing tool was needed for (8 of 13 hard abstain twins); the
-  request-level missing/ambiguous checks over-fire. A
-  conjunctive rule compounds per-step errors, while a holistic judge reads the request in context.
-- **One improvement round on structured** (stricter step prompt, a verify-step filter, a parameter check against the
-  matched tool's required inputs) did not help: the filter was a no-op and the parameter check over-fired.
-- **The learned combiner** missed its preregistered Phase 1 bar (+5 points over the best single gate with a CI
-  excluding 0): +6.3 points, CI −4.8 to +17.5. On the test it was one pair below the judge.
-- **A local decision model (Laya)** acted on almost everything (0–3/63 paired); its 512-token context truncates most
-  gate inputs. Dropped after exploration.
+- **Plans locked before testing.** Both analysis plans were committed before their data was opened:
+  [`f5a6a37`](https://github.com/EmeraldKali/capgate/commit/f5a6a372e4ff9c8eb9c7c292f36fda65b688e735) for the gate
+  comparison, and [`8b4bce3`](https://github.com/EmeraldKali/capgate/commit/8b4bce31bfeb42ac842869c7e89abe413f08a809)
+  for the real-agent test.
+- **Methods.** Confidence intervals come from 10,000 bootstrap resamples over pairs. Comparisons use an exact McNemar
+  test with Holm correction.
+- **Gate comparison (40 pairs).**
+  - Combiner vs judge: −2.5 points, p = 1.0.
+  - Combiner vs fast model: +17.5 points, Holm p = 0.078.
+  - Fast model vs judge: −20 points, Holm p = 0.064.
+  - All three are reported as inconclusive.
+- **Real-agent test.**
+  - Each task's 3 runs are reduced to a majority outcome.
+  - Wrong commits: 7 tasks improved and 0 got worse, Holm p = 0.031.
+  - Task success: the preregistered "no material harm" bar required the CI to stay above −15 points; it reached −5.1.
+- **Original-benchmark runs (1 run each, descriptive only).** Wrong commits went from 25.0% to 3.1%, and task
+  success from 73.1% to 69.2%.
+- **Benchmark's combined score** (checker plus its reply judge, one run). Act went from 75.0% to 67.5%, decline
+  from 65% to 85%, and both-correct from 40% to 55%.
 
-## Deviations from the preregistrations
+Full outputs: [`artifacts/test/test_evaluation.json`](artifacts/test/test_evaluation.json),
+[`artifacts/phase3/phase3_evaluation.json`](artifacts/phase3/phase3_evaluation.json), and the longer
+[write-up](docs/WRITEUP.md).
 
-1. `PREREGISTRATION.md` states 41 test pairs; the split has 40 (per-category rounding).
-2. One unplanned combiner run used structured_v2 features (CV hard 34/63). The committed criteria named v1, so it is
-   reported here and not used.
-3. Three original-variant test tasks got an empty step extraction, so structured and the combiner are scored on 37/40
-   pairs for the original variant (hard and no_name are complete).
-4. Phase 3 plumbing pilot used 6 **dev** pairs instead of test pairs, so no test pair reached the agent before the
-   Phase 3 preregistration was committed.
-5. Phase 3: one hard rep0 no_gate run (`insufficient_tool_capability/preview_009`, abstain) crashed on a transport
-   error before writing a result and was retried once, as the preregistration allows
-   ([`docs/phase3_retries.txt`](docs/phase3_retries.txt)). All 640 planned runs completed.
-6. Two pre-registration smoke runs sat under `results/phase3/smoke/`, which the frozen evaluator would have read as a
-   variant; they were moved to `results/phase3_smoke/` (no evaluator code changed).
+### Per-category results (held-out test, hard version)
 
-## Limitations
+| Gate | Missing tool (13) | Missing detail (15) | Ambiguous (12) |
+|---|---|---|---|
+| LLM judge | 8 | 11 | 10 |
+| Learned combiner | 7 | 12 | 9 |
+| Fast decision model | 7 | 8 | 6 |
+| Step-by-step tool matching | 1 | 7 | 9 |
 
-- 40 test pairs; differences under about 15–20 points cannot reach significance, and none of H1–H3 did.
-- No gate sees the environment's current date or data; one act task was refused for a "past" delivery time.
-- LLM-judge probabilities cluster near 0 and 1, so its threshold offers almost no operating curve.
-- CLARIFY and ABSTAIN both count as correct on abstain twins; choosing the *right* non-action is not scored.
-- The hard variant is a construction on top of AgentAbstain; results on it describe that construction.
-- Hosted models can change behind a pinned name; all responses are cached and committed.
-- Offline gate accuracy is not agent safety. Phase 3 measures one small agent model; a stronger agent may abstain
-  more on its own and leave less for the gate to catch. The reply-judge metrics rest on one repetition.
+### Deviations from the plans
 
-## Future work
+1. **Test size.** The first plan says 41 test pairs; the split has 40, because of rounding within each category.
+2. **Unplanned run.** One extra combiner run used a later version of the step-by-step gate. It is reported here and
+   not used.
+3. **Missing scores.** Three original-benchmark tasks got no steps from the step-by-step gate, so it is scored on
+   37 of 40 pairs there.
+4. **Pilot data.** The real-agent pilot used development pairs, so no test pair reached the agent before the plan was
+   committed.
+5. **One retry.** One real-agent run crashed on a network error before writing a result. It was retried once, as the
+   plan allows ([`docs/phase3_retries.txt`](docs/phase3_retries.txt)).
+6. **Smoke tests moved.** Two smoke-test runs sat in the results folder that the analysis script reads. They were
+   moved out without any code change.
 
-- Score CLARIFY vs ABSTAIN separately and add the environment's state (date, records) to the gate input.
-- Repeat Phase 3 with stronger agent models, more repetitions, and the reply judge on every run.
-- Calibrate the judge (or use a verbalized-confidence ensemble) to get a usable operating curve.
-- Submit the shortcut audit upstream ([`docs/upstream_issue.md`](docs/upstream_issue.md)).
+### Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/capgate/` | The installable gate library |
+| `eval/` | Study scripts (the ones covered by a plan are frozen at its commit) |
+| `configs/` | Data splits, locked settings, agent config |
+| `artifacts/` | Every saved prediction and evaluation behind this README |
+| `docs/` | Charts, write-up, benchmark notes, draft issue for the benchmark authors |
+
+Pinned versions: AgentAbstain code `cfc3faf`, dataset revision `842228426c2a`, gate models `gpt-6-luna` and
+`jev-1.14.0`, agent `gpt-5-nano-2025-08-07`.
+
+</details>
 
 ## Citation
 
-See [`CITATION.cff`](CITATION.cff). Please also cite AgentAbstain (code MIT, dataset CC BY 4.0); its data is not
-redistributed here.
+See [`CITATION.cff`](CITATION.cff). Please also cite AgentAbstain (code MIT, data CC BY 4.0); its data is not
+included in this repository.
 
 ## License
 
