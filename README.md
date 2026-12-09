@@ -6,6 +6,11 @@ A check that stops an AI agent before it takes an action it shouldn't.
 ![python](https://img.shields.io/badge/python-3.11-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+The main result: I gave the same AI agent the same requests twice, once on its own and once with CapGate checking
+each request before the agent could act. The left panel shows how often the agent went ahead with a request it
+should have refused, and the right panel shows how often it finished a request it should have done. Grey is the
+agent alone, blue is the agent with CapGate, and each dot is one of three runs.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/fig5_agent_test-dark.png">
   <img alt="With the gate, wrong actions fell from 31% to 11% while completed actions stayed at 74% vs 73%" src="docs/figures/fig5_agent_test.png">
